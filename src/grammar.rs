@@ -28,7 +28,7 @@ impl Grammar {
     }
 
     /// Pushes a new rule onto the rule stack for a given key
-    pub(crate) fn push_rule(&mut self, key: String, rule_str: String) {
+    pub fn push_rule(&mut self, key: String, rule_str: String) {
         use crate::Node;
         use std::collections::btree_map::Entry;
         let rule = vec![Rule::new(vec![Node::from(rule_str)])];
@@ -45,7 +45,7 @@ impl Grammar {
 
     /// Pops a rule off the rule stack for a given key, removing the key
     /// entirely if there are no rules left
-    pub(crate) fn pop_rule(&mut self, key: String) {
+    pub fn pop_rule(&mut self, key: String) {
         use std::collections::btree_map::Entry;
         if let Entry::Occupied(mut occ) = self.map.entry(key) {
             let stack = occ.get_mut();
@@ -58,7 +58,7 @@ impl Grammar {
     }
 
     /// Gets a rule with the given key, if it exists
-    pub(crate) fn get_rule(&self, key: &str) -> Option<&Vec<Rule>> {
+    pub fn get_rule(&self, key: &str) -> Option<&Vec<Rule>> {
         self.map.get(key).and_then(|stack| stack.last())
     }
 
