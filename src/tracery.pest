@@ -1,4 +1,4 @@
-rule = ${ (actions | (tag | text)+) }
+rule = ${ (actions | (tag | text)+) | empty }
 
 actions = ${ (action)+ }
 
@@ -19,3 +19,5 @@ action_char = _{ !("#" | "]") ~ ANY }
 
 nonspecial = _{ !("#" | "[" | "]" | ":" | ".") ~ ANY }
 nonhash = _{ !("#") ~ ANY }
+
+empty = _{ !("#") }

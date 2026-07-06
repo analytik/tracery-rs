@@ -1,5 +1,5 @@
-use crate::{grammar::Grammar, Error, Execute, Result, Rule};
-use rand::{seq::IteratorRandom, Rng};
+use crate::{Error, Execute, Result, Rule, grammar::Grammar};
+use rand::{Rng, seq::IteratorRandom};
 
 #[derive(Debug, PartialEq, Clone)]
 pub(crate) struct Action {
@@ -86,12 +86,12 @@ impl Tag {
 impl Execute for Tag {
     fn execute<R: ?Sized + Rng>(&self, grammar: &mut Grammar, rng: &mut R) -> Result<String> {
         for action in &self.actions {
-            if action.rule.is_pop() && action.label.is_some() {
-                grammar.pop_rule(action.label.as_ref().unwrap().clone());
-            } else {
-                let output = action.rule.execute(grammar, rng)?;
-                if action.label.is_some() {
-                    grammar.push_rule(action.label.as_ref().unwrap().clone(), output);
+            if let Some(label) = &action.label {
+                if action.rule.is_pop() {
+                    grammar.pop_rule(action.label.as_ref().unwrap().clone());
+                } else {
+                    let output = action.rule.execute(grammar, rng)?;
+                    grammar.push_rule(label.clone(), output);
                 }
             }
         }

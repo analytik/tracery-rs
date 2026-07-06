@@ -1,10 +1,10 @@
 use pest::Parser;
 use pest_derive::Parser;
 
-use crate::tag::Tag;
 use crate::Error;
 use crate::Node;
 use crate::Rule as TRule;
+use crate::tag::Tag;
 
 #[derive(Parser)]
 #[grammar = "tracery.pest"]
@@ -22,6 +22,7 @@ fn parse_rule<S: AsRef<str>>(s: S) -> Result<TRule, PestError> {
             Rule::text => acc.push(Node::Text(p.as_str().to_string())),
             Rule::tag => acc.push(Node::Tag(parse_tag_pair(p)?)),
             Rule::actions => acc.push(Node::Tag(parse_actions(p)?)),
+            Rule::empty => {}
             _ => unreachable!(),
         }
         Ok(acc)

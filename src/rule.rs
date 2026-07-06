@@ -10,7 +10,7 @@ lazy_static! {
 }
 
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) struct Rule(pub(crate) Vec<Node>);
+pub struct Rule(pub(crate) Vec<Node>);
 
 impl Rule {
     pub(crate) fn new(nodes: Vec<Node>) -> Rule {

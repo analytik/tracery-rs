@@ -1,10 +1,10 @@
 use lazy_static::lazy_static;
-use rand::seq::IteratorRandom;
 use rand::Rng;
+use rand::seq::IteratorRandom;
 use std::collections::BTreeMap;
-use std::rc::Rc;
 
-use crate::{parser::parse_str, Error, Execute, Result, Rule};
+use crate::modifiers::ModifierRegistry;
+use crate::{Error, Execute, Result, Rule, parser::parse_str};
 
 lazy_static! {
     pub(crate) static ref ORIGIN: String = String::from("origin");
@@ -19,7 +19,7 @@ lazy_static! {
 pub struct Grammar {
     map: BTreeMap<String, Vec<Vec<Rule>>>,
     default_rule: String,
-    modifier_registry: BTreeMap<String, Rc<dyn Fn(&str) -> String>>,
+    modifier_registry: ModifierRegistry,
 }
 
 impl Grammar {
@@ -258,13 +258,7 @@ impl Grammar {
         R: ?Sized + Rng,
     {
         let rule = match self.map.get(key) {
-            Some(rules) => Ok(rules
-                .last()
-                .unwrap()
-                .iter()
-                .choose(rng)
-                .unwrap()
-                .clone()),
+            Some(rules) => Ok(rules.last().unwrap().iter().choose(rng).unwrap().clone()),
             None => Err(Error::MissingKeyError(key.clone())),
         }?;
         rule.execute(self, rng)

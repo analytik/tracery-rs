@@ -3,16 +3,14 @@ use inflector::string::pluralize;
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
-pub(crate) fn get_default_modifiers() -> BTreeMap<String, Rc<dyn Fn(&str) -> String>> {
+pub type ModifierRegistry = BTreeMap<String, Rc<dyn Fn(&str) -> String>>;
+
+pub(crate) fn get_default_modifiers() -> ModifierRegistry {
     let mut modifiers = BTreeMap::new();
     let capitalize = |s: &str| {
         let mut iter = s.chars();
         let u = iter.next().map(|c| c.to_uppercase().to_string());
-        format!(
-            "{}{}",
-            u.unwrap_or_default(),
-            iter.collect::<String>()
-        )
+        format!("{}{}", u.unwrap_or_default(), iter.collect::<String>())
     };
     modifiers.insert(
         "capitalize".into(),
@@ -43,12 +41,7 @@ pub(crate) fn get_default_modifiers() -> BTreeMap<String, Rc<dyn Fn(&str) -> Str
         "s".into(),
         Rc::new(|s: &str| pluralize::to_plural(s)) as Rc<dyn Fn(&str) -> String>,
     );
-    let is_vowel = |c: char| -> bool {
-        match c {
-            'a' | 'e' | 'i' | 'o' | 'u' => true,
-            _ => false,
-        }
-    };
+    let is_vowel = |c: char| -> bool { matches!(c, 'a' | 'e' | 'i' | 'o' | 'u') };
     modifiers.insert(
         "a".into(),
         Rc::new(move |s: &str| {

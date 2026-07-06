@@ -471,11 +471,10 @@ pub type Result<T> = ::std::result::Result<T, Error>;
 
 #[cfg(test)]
 mod tests {
+    use super::Result;
     #[cfg(feature = "tracery_json")]
     use super::from_json;
     use super::from_map;
-    use super::grammar;
-    use super::Result;
     use maplit::hashmap;
 
     #[test]
@@ -486,6 +485,16 @@ mod tests {
         }?;
         let res = g.flatten(&mut rand::rng())?;
         assert_eq!(res.chars().next().unwrap(), 'a');
+        Ok(())
+    }
+
+    #[test]
+    fn test_empty_macro() -> Result<()> {
+        let g = grammar! {
+            "origin" => "",
+        }?;
+        let res = g.flatten(&mut rand::rng())?;
+        assert_eq!(res.chars().count(), 0);
         Ok(())
     }
 

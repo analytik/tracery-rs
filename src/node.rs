@@ -1,7 +1,7 @@
-use crate::tag::Tag;
 use crate::Execute;
 use crate::Grammar;
 use crate::Result;
+use crate::tag::Tag;
 
 #[derive(Debug, PartialEq, Clone)]
 pub(crate) enum Node {
@@ -35,8 +35,8 @@ impl From<String> for Node {
 impl Execute for Node {
     fn execute<R: ?Sized + rand::Rng>(&self, grammar: &mut Grammar, rng: &mut R) -> Result<String> {
         match self {
-            Node::Tag(ref tag) => tag.execute(grammar, rng),
-            Node::Text(ref s) => Ok(s.to_owned()),
+            Node::Tag(tag) => tag.execute(grammar, rng),
+            Node::Text(s) => Ok(s.to_owned()),
         }
     }
 }
