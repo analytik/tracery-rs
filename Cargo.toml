@@ -10,7 +10,8 @@ description = """
 Text-expansion library
 """
 keywords = ["tracery", "text"]
-edition = "2018"
+edition = "2024"
+rust-version = "1.85.0"
 
 [features]
 tracery_json = ["serde", "serde_json"]
@@ -21,7 +22,7 @@ pest = "^2"
 pest_derive = "^2"
 serde = {version = "^1", optional = true}
 serde_json = {version = "^1", optional = true}
-rand = "^0.9"
+rand = "^0.10"
 Inflector = "^0.11"
 split_preserve = "^0.1"
 lazy_static = "^1"

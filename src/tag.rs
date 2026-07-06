@@ -46,7 +46,7 @@ impl Tag {
         match &self.key {
             Some(key) => {
                 let rule = match grammar.get_rule(key) {
-                    Some(rules) => Ok(rules.into_iter().choose(rng).unwrap().clone()),
+                    Some(rules) => Ok(rules.iter().choose(rng).unwrap().clone()),
                     None => Err(Error::MissingKeyError(key.clone())),
                 }?;
                 rule.execute(grammar, rng)

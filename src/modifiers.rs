@@ -10,7 +10,7 @@ pub(crate) fn get_default_modifiers() -> BTreeMap<String, Rc<dyn Fn(&str) -> Str
         let u = iter.next().map(|c| c.to_uppercase().to_string());
         format!(
             "{}{}",
-            u.unwrap_or_else(String::default),
+            u.unwrap_or_default(),
             iter.collect::<String>()
         )
     };
@@ -102,7 +102,7 @@ pub(crate) fn get_default_modifiers() -> BTreeMap<String, Rc<dyn Fn(&str) -> Str
                     Some('e') => format!("{}{}", s, "d"),
                     Some(_) | None => format!("{}{}", s, "ed"),
                 })
-                .unwrap_or_else(String::default);
+                .unwrap_or_default();
 
             // Collect the rest as a string
             let rest: String = iter

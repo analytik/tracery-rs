@@ -261,7 +261,7 @@ impl Grammar {
             Some(rules) => Ok(rules
                 .last()
                 .unwrap()
-                .into_iter()
+                .iter()
                 .choose(rng)
                 .unwrap()
                 .clone()),
